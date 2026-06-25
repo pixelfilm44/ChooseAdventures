@@ -1,0 +1,262 @@
+{
+  "title": "SUBTERRANEAN SIGNAL",
+  "startNode": "title_screen",
+  "nodes": {
+    "title_screen": {
+      "ascii": "  ____  _   _ ____ _____ _____ ____  ____      _    _   _ _____    _    _   _ \n / ___|| | | | __ )_   _| ____|  _ \\|  _ \\    / \\  | \\ | | ____|  / \\  | \\ | |\n \\___ \\| | | |  _ \\ | | |  _| | |_) | |_) |  / _ \\ |  \\| |  _|   / _ \\ |  \\| |\n  ___) | |_| | |_) || | | |___|  _ <|  _ <  / ___ \\| |\\  | |___ / ___ \\| |\\  |\n |____/ \\___/|____/ |_| |_____|_| \\_\\_| \\_\\/_/   \\_\\_| \\_|_____/_/   \\_\\_| \\_|\n  ____  ___ ____ _   _    _    _     \n / ___|/_ _/ ___| \\ | |  / \\  | |    \n \\___ \\ | | |  _|  \\| | / _ \\ | |    \n  ___) || | |_| | |\\  |/ ___ \\| |___ \n |____/___\\____|_| \\_/_/   \\_\\_____|",
+      "text": "Ridgemont High, 1997.\n\nYou're Alex Chen — 16, a hacker before the word meant anything bad.\nLast night the school's old BBS went dark. But before it died,\nit spit out a single message:\n\n> THEY ARE LISTENING. SUBLEVEL 3. FIND THE SIGNAL.\n\nSchool's out. The hallways are empty.\nYou've got your backpack, a beat-up Walkman,\nand about two hours before the janitor locks up.\n\nWhat's the play?",
+      "stateChanges": {},
+      "choices": [
+        { "text": "Head to the old computer lab in B-Wing", "next": "computer_lab" },
+        { "text": "Hit the library to research the school's blueprints", "next": "library" },
+        { "text": "Check the janitor's basement entrance near the gym", "next": "basement_direct" }
+      ]
+    },
+
+    "computer_lab": {
+      "ascii": "  _____________________________________\n |  ___________________________________|\n | |  C:\\> _                           |\n | |                                   |\n | |  RIDGEMONT BBS v2.1               |\n | |  STATUS: OFFLINE                  |\n | |  LAST MSG: 06/14/97 23:41:08      |\n | |___________________________________|  \n |_____________________________________|  \n     ||          ||          ||           \n  ___||__________||__________||___        \n |________________________________|       ",
+      "text": "The B-Wing lab is a graveyard of beige boxes and tangled cables.\nMost machines are dead, but one monitor still glows amber in the corner.\n\nYou slide into the chair. The BBS login prompt blinks at you.\nThe last cached message is still in memory:\n\n> ECHO-7 ACTIVE. SUBLEVEL 3 ACCESS: MAINTENANCE TUNNEL B.\n> KEYCARD REQUIRED. CHECK THE PRINCIPAL'S FILING CABINET.\n> - MR. DRAKE\n\nMr. Drake... the old CS teacher who \"retired\" mid-semester.\nThat was weird at the time. Now it's suspicious.\n\nYou notice a FLOPPY DISK wedged behind the monitor.",
+      "stateChanges": { "inventory_add": ["floppy disk"], "flags_set": ["knows_tunnel_b", "knows_keycard"] },
+      "choices": [
+        { "text": "Search the principal's office for the keycard", "next": "principals_office" },
+        { "text": "Head to the basement maintenance tunnel", "next": "maintenance_tunnel" },
+        { "text": "Try to recover more data from the BBS", "next": "bbs_deep_dive" }
+      ]
+    },
+
+    "library": {
+      "ascii": "        ______ ______ ______ ______ ______\n       ||||||| ||||||| ||||||| ||||||| |||||||\n       ||||||| ||||||| ||||||| ||||||| |||||||\n       ||||||| ||||||| ||||||| ||||||| |||||||\n  _____||||||| ||||||| ||||||| ||||||| |||||||_____\n |     ~~~~~~~ ~~~~~~~ ~~~~~~~ ~~~~~~~ ~~~~~~~     |\n |  R I D G E M O N T   H I G H   L I B R A R Y  |\n |_________________________________________________|",
+      "text": "The library smells like old paper and floor wax.\nMrs. Patterson left early — the place is yours.\n\nYou pull the original building plans from the reference archive.\nRidgemont was built in 1961... and it has THREE sublevels.\nThe official blueprints only show two.\n\nSublevel 3 is hand-drawn in pencil on a separate sheet,\ntucked behind the main plans. It shows a large chamber\nlabeled \"COMM ARRAY\" connected by two access routes:\n\n  Route A: Maintenance Tunnel B (east basement)\n  Route B: Old boiler room ventilation shaft\n\nA sticky note on the plans reads:\n\"B requires keycard. Boiler room hatch is jammed — need a crowbar.\"",
+      "stateChanges": { "inventory_add": ["blueprints"], "flags_set": ["knows_tunnel_b", "knows_boiler_room"] },
+      "choices": [
+        { "text": "Head to the east basement to find Tunnel B", "next": "maintenance_tunnel" },
+        { "text": "Search the custodial closet for a crowbar", "next": "custodial_closet" },
+        { "text": "Search the principal's office for the keycard", "next": "principals_office" }
+      ]
+    },
+
+    "basement_direct": {
+      "ascii": "     _____________\n    |  EXIT  |    |\n    |________|    |\n    |        |    |\n    |  GYM   | // |\n    |________|//  |\n    |########|    |\n    |##STAIRS#|   |\n    |########|    |\n    |________|____|",
+      "text": "The gym basement stairs creak under your sneakers.\nDown here it's all pipes, concrete, and flickering fluorescent tubes.\n\nYou find two paths:\n\nTo the LEFT — a heavy steel door labeled \"MAINTENANCE TUNNEL B.\"\nIt has a keycard reader with a red LED. Locked tight.\n\nTo the RIGHT — the old boiler room. The door is ajar,\nbut you can see the ventilation hatch inside is rusted shut.\nYou'd need a crowbar or something to pry it open.\n\nA clipboard on the wall has a maintenance schedule.\nSomeone has circled today's date and written: \"ECHO-7 final check.\"",
+      "stateChanges": { "flags_set": ["knows_tunnel_b", "knows_boiler_room", "knows_echo7"] },
+      "choices": [
+        { "text": "Go back up and search for a keycard", "next": "principals_office" },
+        { "text": "Go back up and find a crowbar", "next": "custodial_closet" },
+        { "text": "Try to force the maintenance tunnel door", "next": "force_door" }
+      ]
+    },
+
+    "force_door": {
+      "ascii": "  ___________________\n | MAINTENANCE       |\n | TUNNEL B           |\n |  _______________  |\n | |  [LOCKED]     | |\n | |               | |\n | |   ACCESS      | |\n | |   DENIED      | |\n | |_______________| |\n |___________________|",
+      "text": "You throw your shoulder against the steel door.\nIt doesn't budge. Not even a little.\n\nThe keycard reader beeps angrily and flashes red.\nA small speaker crackles: \"UNAUTHORIZED ACCESS ATTEMPT LOGGED.\"\n\nGreat. Now someone might know you're poking around.\nYou need to find that keycard — or find another way down.",
+      "stateChanges": { "health": -1, "flags_set": ["triggered_alarm"] },
+      "choices": [
+        { "text": "Search the principal's office for the keycard", "next": "principals_office" },
+        { "text": "Find a crowbar and try the boiler room instead", "next": "custodial_closet" }
+      ]
+    },
+
+    "principals_office": {
+      "ascii": "  ________________________________________________\n |                                                |\n |  PRINCIPAL HAROLD VOSS                         |\n |  \"Excellence Through Discipline\"               |\n |________________________________________________|\n |  [====]   ___________   [##]  |  ______        |\n |  [====]  |  FILING   |  [##]  | | DESK |       |\n |  [====]  |  CABINET  |  [##]  | |______|       |\n |  [====]  |___________|        |                |\n |_______________________________________________|",
+      "text": "Principal Voss's office. Leather chair, oak desk, the works.\nThe man runs this place like a Cold War outpost.\n\nThe filing cabinet has four drawers. The bottom one is locked\nwith a cheap combination lock — three digits.\n\nOn Voss's desk: a framed photo from 1987, showing Voss\nshaking hands with a man in a military uniform.\nThe plaque reads: \"Project ECHO — Ridgemont Installation.\"\n\nA desk calendar shows today's date circled in red.\nNext to it, a sticky note: \"Change combo. Stop using 814.\"\n\nWell. That was easy.",
+      "stateChanges": { "flags_set": ["knows_echo"] },
+      "choices": [
+        { "text": "Open the filing cabinet with code 814", "next": "filing_cabinet" },
+        { "text": "Search the desk drawers first", "next": "desk_search" }
+      ]
+    },
+
+    "desk_search": {
+      "ascii": "  ____________________\n |  _____   _______  |\n | | TOP | |       | |\n | |_____| | DESK  | |\n | | MID | |       | |\n | |_____| |_______| |\n | | BOT |           |\n | |_____|           |\n |____________________|",
+      "text": "You rifle through the desk.\n\nTop drawer: pens, paperclips, a confiscated Tamagotchi.\nMiddle drawer: student files, budget spreadsheets.\nBottom drawer: a small FLASHLIGHT (still works!) and a\nmemo from \"DATACORE SYSTEMS\" about quarterly \"maintenance\"\non \"sublevel equipment.\"\n\nThe memo mentions a \"kill switch\" located at the\nmain terminal on Sublevel 3. Interesting.\n\nTime to check that filing cabinet.",
+      "stateChanges": { "inventory_add": ["flashlight"], "flags_set": ["knows_killswitch"] },
+      "choices": [
+        { "text": "Open the filing cabinet with code 814", "next": "filing_cabinet" }
+      ]
+    },
+
+    "filing_cabinet": {
+      "ascii": "  _______________\n |               |\n |  * CLICK *    |\n |               |\n |  ___________  |\n | | KEYCARD   | |\n | | LEVEL 3   | |\n | | _________ | |\n | ||RIDGEMONT|| |\n | ||_________|| |\n | |___________| |\n |_______________|",
+      "text": "814. The lock pops open.\n\nInside: a stack of folders labeled \"ECHO-7 REPORTS\" and\na magnetic KEYCARD with \"SUBLEVEL 3 — AUTHORIZED PERSONNEL ONLY\"\nprinted on it.\n\nYou flip through the reports. Project ECHO has been running\nsince 1987 — some kind of signals intelligence operation\nhidden under the school. They've been intercepting\ncommunications across the entire county.\n\nThe latest report is dated yesterday:\n\"Phase 2 deployment on schedule. All evidence to be\npurged from facility by 06/15/97. Recommend immediate\naction on Drake situation.\"\n\nTomorrow is the 15th. Whatever's down there,\nthey're about to destroy the evidence.",
+      "stateChanges": { "inventory_add": ["keycard"], "flags_set": ["knows_echo_details", "knows_deadline"] },
+      "choices": [
+        { "text": "Rush to Maintenance Tunnel B with the keycard", "next": "tunnel_entry" },
+        { "text": "Find the boiler room route as a backup plan", "next": "custodial_closet" }
+      ]
+    },
+
+    "custodial_closet": {
+      "ascii": "  _________________________\n |  CUSTODIAL SUPPLY       |\n |  _____   _____   ___    |\n | |     | |     | |   |   |\n | |BROOM| | MOP | |   |   |\n | |_____| |_____| | C |   |\n |                 | R |   |\n |   [bucket]      | O |   |\n |   [rags]        | W |   |\n |                 | B |   |\n |                 | A |   |\n |                 | R |   |\n |                 |___|   |\n |_________________________|",
+      "text": "The custodial closet near the cafeteria.\nMops, buckets, industrial cleaner — and there,\nleaning against the back wall: a solid steel CROWBAR.\n\nOl' Gary the janitor won't miss it for a few hours.\n\nFrom here you can head straight for the boiler room.",
+      "stateChanges": { "inventory_add": ["crowbar"] },
+      "choices": [
+        { "text": "Head to the boiler room with the crowbar", "next": "boiler_room" },
+        { "text": "Try Maintenance Tunnel B first", "next": "maintenance_tunnel" }
+      ]
+    },
+
+    "bbs_deep_dive": {
+      "ascii": "  C:\\BBS\\ARCHIVE> dir /s\n  ___________________________________\n | MSG_0441.TXT    06/14/97  23:38  |\n | MSG_0442.TXT    06/14/97  23:39  |\n | MSG_0443.TXT    06/14/97  23:41  |\n | ENCRYPT.DAT     06/14/97  23:41  |\n | SIGNAL.WAV      ??/??/??  ??:??  |\n |___________________________________|",
+      "text": "You dig into the cached BBS data.\n\nMost messages are corrupted, but you piece together a thread\nbetween Mr. Drake and someone called \"CONDOR\":\n\nDRAKE: They're moving to Phase 2. County-wide intercept.\nCONDOR: You need to pull the kill switch.\nDRAKE: Can't. They changed my access. I hid a backup\n        keycard in Voss's filing cabinet. Combo is 814.\nCONDOR: Get it done before the 15th or it's all gone.\nDRAKE: If I disappear, someone will find these messages.\n\nThere's also a file called SIGNAL.WAV with no timestamp.\nYou copy it to the FLOPPY DISK. Might be important later.\n\nThe monitor flickers and dies. That's all you're getting.",
+      "stateChanges": { "flags_set": ["knows_keycard", "knows_killswitch", "knows_condor", "has_signal_wav"] },
+      "choices": [
+        { "text": "Search the principal's office for the keycard", "next": "principals_office" },
+        { "text": "Head straight for the basement", "next": "basement_direct" }
+      ]
+    },
+
+    "maintenance_tunnel": {
+      "ascii": "  ============================================\n  |  MAINTENANCE TUNNEL B  |  ACCESS POINT  |\n  |  ____________________  |  ____________  |\n  | |    [KEYCARD]       | | |   [OPEN]   | |\n  | |    READER           | | |            | |\n  | |____________________| | |____________| |\n  ============================================",
+      "text": "You're at the Maintenance Tunnel B entrance.\nThe heavy steel door stands before you.\nThe keycard reader blinks red, waiting.",
+      "stateChanges": {},
+      "choices": [
+        { "text": "Swipe the keycard", "next": "tunnel_entry", "requires": "keycard" },
+        { "text": "You don't have a keycard. Search the principal's office.", "next": "principals_office", "hideIf": "keycard" },
+        { "text": "Find another way down", "next": "custodial_closet", "hideIf": "keycard" }
+      ]
+    },
+
+    "boiler_room": {
+      "ascii": "  _________________________________\n |         BOILER ROOM            |\n |   ___       ___       ___      |\n |  | B |     | B |     | B |     |\n |  | O |     | O |     | O |     |\n |  | I |     | I |     | I |     |\n |  | L |     | L |     | L |     |\n |  | E |     | E |     | E |     |\n |  | R |     | R |     | R |     |\n |  |___|     |___|     |___|     |\n |          [HATCH]               |\n |_________________________________|",
+      "text": "The boiler room is sweltering.\nThree ancient boilers hum in the dark.\n\nIn the floor, half-hidden behind the third boiler:\na ventilation hatch. Rusted shut, just like the note said.",
+      "stateChanges": {},
+      "choices": [
+        { "text": "Pry open the hatch with the crowbar", "next": "ventilation_descent", "requires": "crowbar" },
+        { "text": "You need something to pry this open", "next": "custodial_closet", "hideIf": "crowbar" }
+      ]
+    },
+
+    "tunnel_entry": {
+      "ascii": "  ___________\n | * BEEP *  |\n | _________ |\n ||         ||\n || ACCESS  ||\n ||         ||\n || GRANTED ||\n ||         ||\n ||_________||  \n |___________|\n      ||\n  ____||____\n |  SUBLEVEL |\n |    1      |\n |___________|",
+      "text": "The keycard reader flashes green. The lock clunks open.\n\nBeyond the door: a narrow concrete tunnel lit by\nflickering emergency lights. The air is cool and stale.\n\nYou descend. Sublevel 1... Sublevel 2...\nThe tunnel opens into Sublevel 3.\n\nThe scale of it hits you — this isn't a basement.\nIt's a full installation. Government-grade hardware\nlines the walls. Cable runs disappear into the ceiling.\n\nAhead, the tunnel splits:\n  LEFT — a door marked \"COMM ARRAY\"\n  RIGHT — a door marked \"CONTROL ROOM\"",
+      "stateChanges": { "flags_set": ["reached_sublevel3"] },
+      "choices": [
+        { "text": "Enter the COMM ARRAY", "next": "comm_array" },
+        { "text": "Enter the CONTROL ROOM", "next": "control_room" }
+      ]
+    },
+
+    "ventilation_descent": {
+      "ascii": "     |  |  \n     |  |  \n   __|  |__\n  |        |\n  | VENT   |\n  | SHAFT  |\n  |   ||   |\n  |   ||   |\n  |   ||   |\n  |   \\/   |\n  |________|",
+      "text": "You jam the crowbar under the hatch and heave.\nRust flakes shower down. The hatch groans open.\n\nA vertical shaft drops into darkness.\nMetal rungs are set into the wall — a maintenance ladder.\n\nYou climb down. It's a tight squeeze.\nThree floors down, the shaft opens into a\nhuge underground installation. Government hardware\neverywhere.\n\nYou drop into a corridor. Two doors:\n  LEFT — \"COMM ARRAY\"\n  RIGHT — \"CONTROL ROOM\"",
+      "stateChanges": { "health": -1, "flags_set": ["reached_sublevel3", "entered_via_vent"] },
+      "choices": [
+        { "text": "Enter the COMM ARRAY", "next": "comm_array" },
+        { "text": "Enter the CONTROL ROOM", "next": "control_room" }
+      ]
+    },
+
+    "comm_array": {
+      "ascii": "       /\\        /\\        /\\\n      /  \\      /  \\      /  \\\n     / AN \\    / TE \\    / NA \\\n    /______\\  /______\\  /______\\\n       ||        ||        ||\n       ||        ||        ||\n  _____||-_____-_||________||-____\n |  C O M M   A R R A Y          |\n |   SIGNAL STATUS: ACTIVE        |\n |   FREQUENCY: 1420.405 MHz      |\n |   RANGE: 50 MILE RADIUS        |\n |________________________________|",
+      "text": "Rows of antenna arrays and signal processors.\nThis is a full surveillance station — every phone call,\nevery radio signal in a 50-mile radius passes through here.\n\nA monitor shows real-time intercepts scrolling past.\nPhone calls. Police radio. Personal conversations.\nAll of it captured. All of it stored.\n\nA label on the main array reads:\n\"ECHO-7 / DATACORE SYSTEMS / DoD CONTRACT #4417\"\n\nThis is way bigger than a school secret.\n\nYou notice a DATA PORT on the main console.\nIf you had a floppy disk, you could copy evidence.",
+      "stateChanges": { "flags_set": ["seen_comm_array"] },
+      "choices": [
+        { "text": "Copy evidence to the floppy disk", "next": "copy_evidence", "requires": "floppy disk" },
+        { "text": "Head to the CONTROL ROOM", "next": "control_room" },
+        { "text": "Look for a way to shut this down from here", "next": "comm_shutdown_attempt" }
+      ]
+    },
+
+    "copy_evidence": {
+      "ascii": "  _________________________\n |  COPYING...             |\n |  ████████████░░░  78%   |\n |                         |\n |  FILES: intercept_log   |\n |         personnel.db    |\n |         echo7_orders    |\n |         funding_trail   |\n |_________________________|",
+      "text": "You slot the floppy disk into the data port.\nThe drive chatters and whirs.\n\nIntercept logs. Personnel databases. Funding records.\nThe full paper trail of Project ECHO.\n\nThis is enough evidence to blow this thing wide open.\n\nThe disk clicks — copy complete. You pocket it.\n\nNow you need to find the kill switch\nand shut this operation down for good.",
+      "stateChanges": { "inventory_add": ["evidence disk"], "inventory_remove": ["floppy disk"], "flags_set": ["has_evidence"] },
+      "choices": [
+        { "text": "Head to the CONTROL ROOM", "next": "control_room" }
+      ]
+    },
+
+    "comm_shutdown_attempt": {
+      "ascii": "  _________________________\n |  ! ALERT !              |\n |                         |\n |  UNAUTHORIZED           |\n |  SHUTDOWN ATTEMPT       |\n |                         |\n |  SECURITY NOTIFIED      |\n |_________________________|",
+      "text": "You start pulling cables and flipping switches.\nAlarms shriek. Red lights flood the room.\n\nA speaker crackles: \"SECURITY BREACH IN COMM ARRAY.\nCOUNTDOWN INITIATED. T-MINUS 10 MINUTES.\"\n\nThe arrays are still running — you can't shut them down\nfrom here. The kill switch must be in the Control Room.\n\nBut now you're on the clock.",
+      "stateChanges": { "health": -1, "flags_set": ["alarm_triggered", "countdown_active"] },
+      "choices": [
+        { "text": "Run to the CONTROL ROOM — NOW", "next": "control_room" }
+      ]
+    },
+
+    "control_room": {
+      "ascii": "  ________________________________________________\n |  ____________________________________________  |\n | |                                            | |\n | |  E C H O - 7   C O N T R O L   R O O M    | |\n | |                                            | |\n | |  [MAIN TERMINAL]     [KILL SWITCH PANEL]   | |\n | |                                            | |\n | |  STATUS: ONLINE      ARMED: YES            | |\n | |____________________________________________| |\n |________________________________________________|",
+      "text": "The nerve center. Banks of monitors show data feeds,\nstatus indicators, and a map of the county with signal\ncoverage overlays.\n\nIn the center: the MAIN TERMINAL. A blinking cursor waits.\n\nOn the far wall: a panel labeled \"EMERGENCY SHUTDOWN\"\nwith a key-switch and a red button behind a plastic cover.\nThe key is already in the switch — someone left in a hurry.\n\nA sign reads: \"WARNING: Shutdown will purge all local data.\nRemote backups will persist unless override code is entered\nat main terminal BEFORE shutdown.\"\n\nSo if you just hit the kill switch, the remote copies survive.\nBut if you enter the override code first...\neverything gets wiped. Permanently. All the evidence.",
+      "stateChanges": {},
+      "choices": [
+        { "text": "Hit the kill switch now — shut it all down", "next": "ending_ok" },
+        { "text": "Search the terminal for the override code first", "next": "terminal_search" },
+        { "text": "Use the floppy disk data on the terminal", "next": "terminal_with_disk", "requires": "floppy disk" },
+        { "text": "Use the evidence disk on the terminal", "next": "terminal_with_evidence", "requires": "evidence disk" }
+      ]
+    },
+
+    "terminal_search": {
+      "ascii": "  C:\\ECHO7\\ADMIN> _\n  ___________________________________\n | SYSTEM FILES:                     |\n | > override_codes.enc  [ENCRYPTED] |\n | > shutdown_proc.txt               |\n | > drake_notes.txt                 |\n |___________________________________|",
+      "text": "You sit at the terminal and start digging.\n\nThe override codes are encrypted — no way to crack them\nin time. But you find Drake's personal notes:\n\n\"If you're reading this, I couldn't finish what I started.\nThe override code is on the SIGNAL.WAV file I uploaded\nto the BBS. It's encoded in the audio — run it through\nthe terminal's spectral analyzer.\n\nShut this thing down. All of it. The backups too.\nDon't let them bury this. — Drake\"\n\nYou need that WAV file. Did you grab the floppy disk\nfrom the computer lab?",
+      "stateChanges": { "flags_set": ["knows_override_method"] },
+      "choices": [
+        { "text": "Load the floppy disk with SIGNAL.WAV", "next": "decode_signal", "requires": "floppy disk" },
+        { "text": "Load the evidence disk (it has a copy of SIGNAL.WAV)", "next": "decode_signal", "requires": "evidence disk" },
+        { "text": "Just hit the kill switch without the override", "next": "ending_ok" },
+        { "text": "You don't have the disk. Hit the kill switch.", "next": "ending_ok", "hideIf": "floppy disk" }
+      ]
+    },
+
+    "terminal_with_disk": {
+      "ascii": "  C:\\ECHO7\\ADMIN> analyze a:\\signal.wav\n  ___________________________________\n | SPECTRAL ANALYSIS IN PROGRESS...  |\n | ████████████████████████░░  92%   |\n | HIDDEN DATA DETECTED              |\n |___________________________________|",
+      "text": "You insert the floppy disk. The terminal reads SIGNAL.WAV\nand you run the spectral analyzer.\n\nHidden in the audio frequencies: an alphanumeric string.\nThe terminal recognizes it immediately.\n\n> OVERRIDE CODE ACCEPTED.\n> REMOTE BACKUP PURGE: ARMED.\n> AWAITING PHYSICAL KILL SWITCH.\n\nThis is it. One flip of that switch and Project ECHO\ndies — completely. Locally AND remotely.\nNo backups. No recovery. No evidence they can bury.\n\nBut also... no evidence for YOU to take public.\nUnless you already copied the evidence separately.",
+      "stateChanges": { "flags_set": ["override_armed"] },
+      "choices": [
+        { "text": "Flip the kill switch", "next": "ending_good_no_evidence" },
+        { "text": "Wait — go copy evidence from the Comm Array first", "next": "comm_array" }
+      ]
+    },
+
+    "terminal_with_evidence": {
+      "ascii": "  C:\\ECHO7\\ADMIN> analyze a:\\signal.wav\n  ___________________________________\n | SPECTRAL ANALYSIS IN PROGRESS...  |\n | ████████████████████████░░  92%   |\n | HIDDEN DATA DETECTED              |\n | OVERRIDE CODE: X7-DRAKE-CONDOR-91 |\n |___________________________________|",
+      "text": "You insert the evidence disk. Along with all the copied\nevidence files, SIGNAL.WAV is still there from the BBS.\n\nThe spectral analyzer extracts the override code.\n\n> OVERRIDE CODE ACCEPTED.\n> REMOTE BACKUP PURGE: ARMED.\n> AWAITING PHYSICAL KILL SWITCH.\n\nYou have everything:\n- The evidence disk with full proof of the conspiracy\n- The override code to destroy their backups\n- The kill switch ready to go\n\nProject ECHO ends tonight. And the world will know about it.",
+      "stateChanges": { "flags_set": ["override_armed"] },
+      "choices": [
+        { "text": "Flip the kill switch and walk out with the evidence", "next": "ending_best" }
+      ]
+    },
+
+    "decode_signal": {
+      "ascii": "  C:\\ECHO7\\ADMIN> analyze a:\\signal.wav\n  ___________________________________\n | SPECTRAL ANALYSIS IN PROGRESS...  |\n | ████████████████████████████ 100%  |\n | OVERRIDE CODE: X7-DRAKE-CONDOR-91 |\n |___________________________________|",
+      "text": "The terminal's spectral analyzer chews through SIGNAL.WAV.\n\nEmbedded in the audio — an override code.\n\n> OVERRIDE CODE ACCEPTED.\n> REMOTE BACKUP PURGE: ARMED.\n> AWAITING PHYSICAL KILL SWITCH.\n\nThe kill switch is ready.\nOne flip and everything — local AND remote — gets wiped.",
+      "stateChanges": { "flags_set": ["override_armed"] },
+      "choices": [
+        { "text": "Flip the kill switch", "next": "ending_good_no_evidence", "hideIf": "evidence disk" },
+        { "text": "Flip the kill switch (you have the evidence disk)", "next": "ending_best", "requires": "evidence disk" },
+        { "text": "Go copy evidence from the Comm Array first", "next": "comm_array", "hideIf": "evidence disk" }
+      ]
+    },
+
+    "ending_best": {
+      "ascii": "  _____ _   _ _____    _____ _   _ ____  \n |_   _| | | | ____|  | ____| \\ | |  _ \\ \n   | | | |_| |  _|    |  _| |  \\| | | | |\n   | | |  _  | |___   | |___| |\\  | |_| |\n   |_| |_| |_|_____|  |_____|_| \\_|____/ ",
+      "text": "-----------------------------------------\n              * BEST ENDING *\n         \"THE SIGNAL DIES TONIGHT\"\n-----------------------------------------\n\nYou flip the kill switch.\n\nThe hum of machinery dies. Monitors go dark one by one.\nSomewhere far away, remote servers begin purging themselves.\n\nProject ECHO is dead. All of it.\n\nYou climb out of the facility, evidence disk in your\nbackpack. By morning, you've mailed copies to the\nRidgemont Gazette, the county DA, and three national papers.\n\nThe story breaks wide. Datacore Systems is raided.\nPrincipal Voss is arrested. Mr. Drake is found alive —\nin protective custody, waiting for exactly this moment.\n\nAt school on Monday, you're called to the office.\nBut the new interim principal just wants to say thank you.\n\nYour Walkman plays on. The adventure is over.\nBut the signal? The signal is finally silent.\n\n-----------------------------------------\n   CONGRATULATIONS. You found the best\n   ending. Thanks for playing\n   SUBTERRANEAN SIGNAL.\n-----------------------------------------",
+      "stateChanges": {},
+      "choices": [
+        { "text": "Play again", "next": "title_screen" }
+      ],
+      "ending": true
+    },
+
+    "ending_ok": {
+      "ascii": "  _____ _   _ _____    _____ _   _ ____  \n |_   _| | | | ____|  | ____| \\ | |  _ \\ \n   | | | |_| |  _|    |  _| |  \\| | | | |\n   | | |  _  | |___   | |___| |\\  | |_| |\n   |_| |_| |_|_____|  |_____|_| \\_|____/ ",
+      "text": "-----------------------------------------\n             * OKAY ENDING *\n          \"ECHOES IN THE DARK\"\n-----------------------------------------\n\nYou flip the kill switch.\n\nThe local systems die. The facility goes dark.\nBut without the override code, the remote backups\nare still out there. Somewhere. On someone's server.\n\nYou climb out as the school goes quiet.\nWithout hard evidence, your story sounds like\na conspiracy theory. The newspaper doesn't bite.\nThe DA's office doesn't return your calls.\n\nDatacore quietly dismantles the facility over\nthe weekend. By Monday, the basement entrance\nis bricked over. Principal Voss takes early retirement.\n\nMr. Drake is never found.\n\nYou know the truth. But you can't prove it.\nAnd somewhere out there, the echoes persist.\n\n-----------------------------------------\n   You found an ending, but not the best\n   one. There's more to discover...\n   Try again?\n-----------------------------------------",
+      "stateChanges": {},
+      "choices": [
+        { "text": "Play again", "next": "title_screen" }
+      ],
+      "ending": true
+    },
+
+    "ending_good_no_evidence": {
+      "ascii": "  _____ _   _ _____    _____ _   _ ____  \n |_   _| | | | ____|  | ____| \\ | |  _ \\ \n   | | | |_| |  _|    |  _| |  \\| | | | |\n   | | |  _  | |___   | |___| |\\  | |_| |\n   |_| |_| |_|_____|  |_____|_| \\_|____/ ",
+      "text": "-----------------------------------------\n             * GOOD ENDING *\n          \"SILENCE IS GOLDEN\"\n-----------------------------------------\n\nYou flip the kill switch.\n\nEverything dies — local AND remote. The override code\nworked perfectly. Every trace of Project ECHO is gone.\nPermanently.\n\nBut so is the evidence.\n\nYou destroyed a secret government surveillance program.\nThat's heroic. But without proof, nobody will ever know\nwhat happened here. The story dies with the signal.\n\nYou climb out into the cool evening air.\nYour Walkman clicks on — a song about secrets.\n\nSomewhere, Mr. Drake smiles.\nThe machine is dead. That's enough.\n\n-----------------------------------------\n   Good ending! But there's a way to\n   both destroy ECHO and keep the proof.\n   Can you find it?\n-----------------------------------------",
+      "stateChanges": {},
+      "choices": [
+        { "text": "Play again", "next": "title_screen" }
+      ],
+      "ending": true
+    }
+  }
+}
