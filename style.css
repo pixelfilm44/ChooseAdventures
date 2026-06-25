@@ -103,6 +103,73 @@ body {
   color: var(--danger);
 }
 
+#timer-bar {
+  display: none;
+  margin-bottom: 12px;
+  padding: 6px 12px;
+  border: 1px solid var(--warning);
+}
+
+#timer-bar.visible {
+  display: block;
+  animation: timer-pulse 1s ease-in-out infinite;
+}
+
+#timer-bar.critical {
+  border-color: var(--danger);
+  animation: timer-urgent 0.4s ease-in-out infinite;
+}
+
+#timer-text {
+  color: var(--warning);
+  font-size: 13px;
+  margin-bottom: 4px;
+  text-shadow: 0 0 8px rgba(255, 176, 0, 0.5);
+}
+
+#timer-bar.critical #timer-text {
+  color: var(--danger);
+  text-shadow: 0 0 8px rgba(255, 51, 51, 0.5);
+}
+
+#timer-track {
+  height: 6px;
+  background: rgba(255, 176, 0, 0.15);
+  border: 1px solid var(--warning);
+}
+
+#timer-bar.critical #timer-track {
+  border-color: var(--danger);
+  background: rgba(255, 51, 51, 0.15);
+}
+
+#timer-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--warning);
+  transition: width 0.1s linear;
+}
+
+#timer-bar.critical #timer-fill {
+  background: var(--danger);
+}
+
+@keyframes timer-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+
+@keyframes timer-urgent {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.choice-btn.timer-forced {
+  background: rgba(255, 51, 51, 0.2);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
 #game-content {
   min-height: 60vh;
 }

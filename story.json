@@ -50,6 +50,8 @@
       "ascii": "  ___________________\n | MAINTENANCE       |\n | TUNNEL B           |\n |  _______________  |\n | |  [LOCKED]     | |\n | |               | |\n | |   ACCESS      | |\n | |   DENIED      | |\n | |_______________| |\n |___________________|",
       "text": "You throw your shoulder against the steel door.\nIt doesn't budge. Not even a little.\n\nThe keycard reader beeps angrily and flashes red.\nA small speaker crackles: \"UNAUTHORIZED ACCESS ATTEMPT LOGGED.\"\n\nGreat. Now someone might know you're poking around.\nYou need to find that keycard — or find another way down.",
       "stateChanges": { "health": -1, "flags_set": ["triggered_alarm"] },
+      "timer": 15,
+      "timerDefault": 0,
       "choices": [
         { "text": "Search the principal's office for the keycard", "next": "principals_office" },
         { "text": "Find a crowbar and try the boiler room instead", "next": "custodial_closet" }
@@ -170,6 +172,8 @@
       "ascii": "  _________________________\n |  ! ALERT !              |\n |                         |\n |  UNAUTHORIZED           |\n |  SHUTDOWN ATTEMPT       |\n |                         |\n |  SECURITY NOTIFIED      |\n |_________________________|",
       "text": "You start pulling cables and flipping switches.\nAlarms shriek. Red lights flood the room.\n\nA speaker crackles: \"SECURITY BREACH IN COMM ARRAY.\nCOUNTDOWN INITIATED. T-MINUS 10 MINUTES.\"\n\nThe arrays are still running — you can't shut them down\nfrom here. The kill switch must be in the Control Room.\n\nBut now you're on the clock.",
       "stateChanges": { "health": -1, "flags_set": ["alarm_triggered", "countdown_active"] },
+      "timer": 8,
+      "timerDefault": 0,
       "choices": [
         { "text": "Run to the CONTROL ROOM — NOW", "next": "control_room" }
       ]
@@ -179,6 +183,8 @@
       "ascii": "  ________________________________________________\n |  ____________________________________________  |\n | |                                            | |\n | |  E C H O - 7   C O N T R O L   R O O M    | |\n | |                                            | |\n | |  [MAIN TERMINAL]     [KILL SWITCH PANEL]   | |\n | |                                            | |\n | |  STATUS: ONLINE      ARMED: YES            | |\n | |____________________________________________| |\n |________________________________________________|",
       "text": "The nerve center. Banks of monitors show data feeds,\nstatus indicators, and a map of the county with signal\ncoverage overlays.\n\nIn the center: the MAIN TERMINAL. A blinking cursor waits.\n\nOn the far wall: a panel labeled \"EMERGENCY SHUTDOWN\"\nwith a key-switch and a red button behind a plastic cover.\nThe key is already in the switch — someone left in a hurry.\n\nA sign reads: \"WARNING: Shutdown will purge all local data.\nRemote backups will persist unless override code is entered\nat main terminal BEFORE shutdown.\"\n\nSo if you just hit the kill switch, the remote copies survive.\nBut if you enter the override code first...\neverything gets wiped. Permanently. All the evidence.",
       "stateChanges": {},
+      "timer": 20,
+      "timerDefault": 0,
       "choices": [
         { "text": "Hit the kill switch now — shut it all down", "next": "ending_ok" },
         { "text": "Search the terminal for the override code first", "next": "terminal_search" },
@@ -191,6 +197,8 @@
       "ascii": "  C:\\ECHO7\\ADMIN> _\n  ___________________________________\n | SYSTEM FILES:                     |\n | > override_codes.enc  [ENCRYPTED] |\n | > shutdown_proc.txt               |\n | > drake_notes.txt                 |\n |___________________________________|",
       "text": "You sit at the terminal and start digging.\n\nThe override codes are encrypted — no way to crack them\nin time. But you find Drake's personal notes:\n\n\"If you're reading this, I couldn't finish what I started.\nThe override code is on the SIGNAL.WAV file I uploaded\nto the BBS. It's encoded in the audio — run it through\nthe terminal's spectral analyzer.\n\nShut this thing down. All of it. The backups too.\nDon't let them bury this. — Drake\"\n\nYou need that WAV file. Did you grab the floppy disk\nfrom the computer lab?",
       "stateChanges": { "flags_set": ["knows_override_method"] },
+      "timer": 15,
+      "timerDefault": 1,
       "choices": [
         { "text": "Load the floppy disk with SIGNAL.WAV", "next": "decode_signal", "requires": "floppy disk" },
         { "text": "Load the evidence disk (it has a copy of SIGNAL.WAV)", "next": "decode_signal", "requires": "evidence disk" },

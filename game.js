@@ -11,6 +11,8 @@ let state = {
 const TYPEWRITER_SPEED = 18;
 let typewriterRunning = false;
 let typewriterResolve = null;
+let timerInterval = null;
+let timerTimeout = null;
 
 async function init() {
   const resp = await fetch("story.json");
@@ -30,6 +32,42 @@ function resetState() {
     flags: {},
     history: []
   };
+}
+
+function clearTimer() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  if (timerTimeout) { clearTimeout(timerTimeout); timerTimeout = null; }
+  const el = document.getElementById("timer-bar");
+  el.classList.remove("visible");
+  el.classList.remove("critical");
+}
+
+function startTimer(seconds, onExpire) {
+  const el = document.getElementById("timer-bar");
+  const fill = document.getElementById("timer-fill");
+  const text = document.getElementById("timer-text");
+  const start = Date.now();
+  const duration = seconds * 1000;
+
+  el.classList.add("visible");
+  el.classList.remove("critical");
+
+  timerInterval = setInterval(() => {
+    const elapsed = Date.now() - start;
+    const remaining = Math.max(0, duration - elapsed);
+    const pct = (remaining / duration) * 100;
+    const secs = Math.ceil(remaining / 1000);
+
+    fill.style.width = pct + "%";
+    text.textContent = `TIME: ${secs}s`;
+
+    if (pct <= 30) el.classList.add("critical");
+  }, 100);
+
+  timerTimeout = setTimeout(() => {
+    clearTimer();
+    onExpire();
+  }, duration);
 }
 
 function renderHud() {
@@ -132,6 +170,7 @@ function typewriterText(element, text) {
 
 async function loadScene(nodeId) {
   skipTypewriter();
+  clearTimer();
 
   const node = storyData.nodes[nodeId];
   if (!node) {
@@ -210,12 +249,24 @@ async function loadScene(nodeId) {
     btn.className = "choice-btn";
     btn.textContent = `[${i + 1}] ${choice.text}`;
     btn.addEventListener("click", () => {
+      clearTimer();
       choicesEl.querySelectorAll(".choice-btn").forEach(b => b.disabled = true);
       window.scrollTo({ top: 0, behavior: "smooth" });
       setTimeout(() => loadScene(choice.next), 300);
     });
     choicesEl.appendChild(btn);
   });
+
+  if (node.timer) {
+    const timeoutIndex = node.timerDefault !== undefined ? node.timerDefault : available.length - 1;
+    startTimer(node.timer, () => {
+      const btns = choicesEl.querySelectorAll(".choice-btn:not([disabled])");
+      if (btns[timeoutIndex]) {
+        btns[timeoutIndex].classList.add("timer-forced");
+        setTimeout(() => btns[timeoutIndex].click(), 600);
+      }
+    });
+  }
 
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
